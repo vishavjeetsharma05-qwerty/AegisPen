@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisPen - Mini Penetration Testing Toolkit</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme"> <!-- Default to dark-theme -->
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ==========================================================================
+         1. AUTHENTICATION PAGES (Wrapper)
+         ========================================================================== -->
+    <div id="auth-wrapper" class="auth-container">
+        
+        <!-- LOGIN VIEW -->
+        <div id="view-login" class="auth-card fade-in">
+            <div class="auth-header">
+                <div class="auth-logo" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px;">
+                    <img src="logo.png" alt="AegisPen Logo" style="height: 48px; object-fit: contain; filter: drop-shadow(0 0 6px var(--primary));">
+                    <span>AEGISPEN</span>
+                </div>
+                <h2 class="auth-title">Vulnerability Scanner Login</h2>
+                <p class="auth-subtitle">Access your security testing workspace</p>
+            </div>
+            <form id="form-login" onsubmit="return false;">
+                <div class="form-group">
+                    <label class="form-label" for="login-email">Email Address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="login-email" class="form-control" placeholder="admin@aegis.com" required value="admin@aegis.com">
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="login-password" class="form-control" placeholder="••••••••" required value="admin123">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                    </div>
+                </div>
+                <div class="auth-actions">
+                    <label class="form-check">
+                        <input type="checkbox" checked>
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" id="link-forgot-pass">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block ripple" id="btn-submit-login">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login to Workspace
+                </button>
+            </form>
+            <div class="auth-footer">
+                <p>New tester? <a href="#" id="link-signup">Create Account</a></p>
+            </div>
+        </div>
+
+        <!-- SIGN UP VIEW -->
+        <div id="view-signup" class="auth-card fade-in" style="display: none;">
+            <div class="auth-header">
+                <div class="auth-logo" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px;">
+                    <img src="logo.png" alt="AegisPen Logo" style="height: 48px; object-fit: contain; filter: drop-shadow(0 0 6px var(--primary));">
+                    <span>AEGISPEN</span>
+                </div>
+                <h2 class="auth-title">Create Testing Account</h2>
+                <p class="auth-subtitle">Register to run system penetration tasks</p>
+            </div>
+            <form id="form-signup" onsubmit="return false;">
+                <div class="form-group">
+                    <label class="form-label" for="signup-name">Full Name</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="signup-name" class="form-control" placeholder="John Doe" required>
+                        <i class="fa-solid fa-user input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signup-email">Email Address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="signup-email" class="form-control" placeholder="tester@aegis.com" required>
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signup-password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="signup-password" class="form-control" placeholder="••••••••" required>
+                        <i class="fa-solid fa-lock input-icon"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signup-confirm-password">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="signup-confirm-password" class="form-control" placeholder="••••••••" required>
+                        <i class="fa-solid fa-shield input-icon"></i>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block ripple" id="btn-submit-signup">
+                    <i class="fa-solid fa-user-plus"></i> Register Workspace
+                </button>
+            </form>
+            <div class="auth-footer">
+                <p>Already registered? <a href="#" id="link-login-from-signup">Sign In</a></p>
+            </div>
+        </div>
+
+        <!-- FORGOT PASSWORD VIEW -->
+        <div id="view-forgot" class="auth-card fade-in" style="display: none;">
+            <div class="auth-header">
+                <div class="auth-logo" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px;">
+                    <img src="logo.png" alt="AegisPen Logo" style="height: 48px; object-fit: contain; filter: drop-shadow(0 0 6px var(--primary));">
+                    <span>AEGISPEN</span>
+                </div>
+                <h2 class="auth-title">Reset Access Key</h2>
+                <p class="auth-subtitle">Verify identity to restore tester session</p>
+            </div>
+            <form id="form-forgot" onsubmit="return false;">
+                <div class="form-group">
+                    <label class="form-label" for="forgot-email">Tester Email Address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="forgot-email" class="form-control" placeholder="tester@aegis.com" required>
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block ripple" id="btn-submit-forgot">
+                    <i class="fa-solid fa-paper-plane"></i> Send Password Reset Link
+                </button>
+            </form>
+            <div class="auth-footer">
+                <p>Remember credential? <a href="#" id="link-login-from-forgot">Back to Login</a></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==========================================================================
+         2. CORE APP VIEWS LAYOUT (Hidden initially, shown after authentication)
+         ========================================================================== -->
+    <div id="app-wrapper" class="app-wrapper" style="display: none;">
+        
+        <!-- SIDEBAR COMPONENT -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo" style="display: flex; align-items: center; gap: 8px;">
+                    <img src="logo.png" alt="AegisPen Logo" style="height: 32px; object-fit: contain; filter: drop-shadow(0 0 4px var(--primary));">
+                    <span>AEGISPEN</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <span class="nav-section-title">General</span>
+                <div class="nav-link active" data-view="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-link" data-view="profile">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span>Tester Profile</span>
+                </div>
+                
+                <span class="nav-section-title">Security Tools</span>
+                <div class="nav-link" data-view="unified-scanner">
+                    <i class="fa-solid fa-crosshairs"></i>
+                    <span>Unified Scanner</span>
+                </div>
+
+                <span class="nav-section-title">Management</span>
+                <div class="nav-link" data-view="reports">
+                    <i class="fa-solid fa-file-shield"></i>
+                    <span>Reports / Exports</span>
+                </div>
+                <div class="nav-link" data-view="admin">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>Admin Panel</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="user-avatar-small" id="sidebar-user-avatar">
+                <div class="sidebar-user-info">
+                    <span class="sidebar-user-name" id="sidebar-user-name">Vishwajeet S.</span>
+                    <span class="sidebar-user-role">SecOps Auditor</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN WRAPPER -->
+        <div class="main-wrapper">
+            
+            <!-- TOP NAVBAR COMPONENT -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle-btn" id="menu-toggle-btn">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <span class="navbar-brand-mobile"><i class="fa-solid fa-shield-halved"></i> AEGIS</span>
+                    <h2 class="navbar-title" id="navbar-view-title">Dashboard Overview</h2>
+                </div>
+                <div class="navbar-actions">
+                    <!-- THEME TOGGLE BUTTON -->
+                    <button class="theme-toggle-btn" id="btn-theme-toggle" title="Toggle Mode">
+                        <!-- Sun Icon for Light Mode -->
+                        <svg class="sun-icon" viewBox="0 0 24 24" style="display: none;">
+                            <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.02-.39-1.41 0s-.39 1.02 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.02 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.02 0-1.41s-1.02-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0l1.06-1.06z"/>
+                        </svg>
+                        <!-- Moon Icon for Dark Mode -->
+                        <svg class="moon-icon" viewBox="0 0 24 24">
+                            <path d="M12.3 22c5.02 0 9.1-4.08 9.1-9.1 0-1.55-.4-3-1.09-4.29-.44-.82-1.39-.93-1.9-.22-.67.92-1.76 1.51-2.98 1.51-2.07 0-3.75-1.68-3.75-3.75 0-1.22.59-2.31 1.51-2.98.71-.51.6-1.46-.22-1.9C11.8 1.05 10.35 1 9.1 1 4.08 1 0 5.08 0 10.1 0 15.1 4.08 22 12.3 22z"/>
+                        </svg>
+                    </button>
+                    <!-- USER MENU PROFILE PICTURE -->
+                    <div class="navbar-profile-menu" id="navbar-profile-menu">
+                        <div class="profile-trigger" id="profile-menu-trigger">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="user-avatar-small">
+                            <span>Vishwajeet</span>
+                            <i class="fa-solid fa-angle-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ==========================================================================
+                 CONTENT AREA (Individual SPA View containers)
+                 ========================================================================== -->
+            <main class="content-area">
+                
+                <!-- VIEW 1: DASHBOARD -->
+                <section id="view-content-dashboard" class="app-view active fade-in">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <h2>Security Posture Dashboard</h2>
+                            <p>Real-time audit telemetry & scanner health metrics</p>
+                        </div>
+                        <button class="btn btn-primary ripple" id="btn-quick-audit">
+                            <i class="fa-solid fa-shield-virus"></i> Quick Workspace Scan
+                        </button>
+                    </div>
+
+                    <!-- KPI Statistics Row -->
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon primary"><i class="fa-solid fa-radar"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Total Audits</span>
+                                <span class="stat-value" id="kpi-total-scans">1,248</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon danger"><i class="fa-solid fa-bug"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Critical Flaws</span>
+                                <span class="stat-value" id="kpi-vulnerabilities">37</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon warning"><i class="fa-solid fa-network-wired"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">Checked Nodes</span>
+                                <span class="stat-value" id="kpi-nodes-scanned">94.2%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon success"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="stat-details">
+                                <span class="stat-title">System Status</span>
+                                <span class="stat-value" id="kpi-system-status">SECURE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Panel (Two column layout) -->
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <div class="chart-card-header">
+                                <h3 class="chart-card-title">Vulnerability Trends (Past 7 Days)</h3>
+                            </div>
+                            <div class="chart-container-wrapper">
+                                <canvas id="chart-trends"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-card-header">
+                                <h3 class="chart-card-title">Threat Severities</h3>
+                            </div>
+                            <div class="chart-container-wrapper">
+                                <canvas id="chart-severity"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vulnerabilities Table -->
+                    <div class="table-container">
+                        <div class="table-header-bar">
+                            <h3 class="table-title">Recent Threat Intel Logs</h3>
+                            <button class="btn btn-secondary btn-sm ripple" id="btn-export-dashboard-logs"><i class="fa-solid fa-download"></i> CSV</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="custom-table" id="dashboard-recent-table">
+                                <thead>
+                                    <tr>
+                                        <th>Target</th>
+                                        <th>Tool Category</th>
+                                        <th>Discovered Severity</th>
+                                        <th>Detection Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic content loaded via app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: TESTER PROFILE -->
+                <section id="view-content-profile" class="app-view fade-in">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <h2>Auditor Workspace Profile</h2>
+                            <p>Manage security credentials and toolkit settings</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-grid">
+                        <div class="card">
+                            <h3 class="card-title"><i class="fa-solid fa-user-gear"></i> Account Settings</h3>
+                            <form id="form-profile-settings" onsubmit="return false;">
+                                <div class="form-group">
+                                    <label class="form-label" for="profile-name">Auditor Name</label>
+                                    <input type="text" id="profile-name" class="form-control" value="Vishwajeet S." required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="profile-email">Auditor Email</label>
+                                    <input type="email" id="profile-email" class="form-control" value="admin@aegis.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="profile-role">Access Authorization Role</label>
+                                    <input type="text" id="profile-role" class="form-control" value="SecOps Lead Auditor" readonly style="opacity: 0.7;">
+                                </div>
+                                <button type="submit" class="btn btn-primary ripple" id="btn-save-profile">
+                                    <i class="fa-solid fa-floppy-disk"></i> Update Profile Credentials
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="card-title"><i class="fa-solid fa-palette"></i> Workspace Preferences</h3>
+                            
+                            <div class="pref-row">
+                                <div class="pref-details">
+                                    <h4>Aegis Theme Mode</h4>
+                                    <p>Select light theme or dark theme style customization</p>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <select id="pref-theme-select" class="form-control" style="padding: 8px 16px; width: 140px;">
+                                        <option value="dark">Dark Theme</option>
+                                        <option value="light">Light Theme</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="pref-row">
+                                <div class="pref-details">
+                                    <h4>Use System Configuration</h4>
+                                    <p>Automatically synchronize workspace look with local device theme</p>
+                                </div>
+                                <label class="form-check" style="margin-bottom: 0;">
+                                    <input type="checkbox" id="pref-system-theme-checkbox" style="width: 20px; height: 20px;">
+                                </label>
+                            </div>
+
+                            <div style="margin-top: 30px; display: flex; gap: 12px;">
+                                <button class="btn btn-primary ripple" id="btn-save-preferences">
+                                    <i class="fa-solid fa-check"></i> Save Preferences
+                                </button>
+                                <button class="btn btn-secondary ripple" id="btn-reset-preferences">
+                                    Restore Default
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: UNIFIED SECURITY SCANNER -->
+                <section id="view-content-unified-scanner" class="app-view fade-in">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <h2>Unified Security Scanner</h2>
+                            <p>Configure multiple penetration testing tools and run them in a single audit slot</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-grid">
+                        <!-- Left Panel: Configurations -->
+                        <div class="card">
+                            <h3 class="card-title"><i class="fa-solid fa-gears"></i> Target & Vector Selection</h3>
+                            <form id="form-unified-scan" onsubmit="return false;">
+                                <div class="form-group">
+                                    <label class="form-label" for="unified-target-input">Target Domain / IP Address</label>
+                                    <div class="input-wrapper">
+                                        <input type="text" id="unified-target-input" class="form-control" placeholder="https://example.com or 104.244.42.1" required value="https://threat-payload-example.com">
+                                        <i class="fa-solid fa-crosshairs input-icon"></i>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Active Audit Vectors</label>
+                                    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                                        <label class="form-check" style="color: var(--text-color);">
+                                            <input type="checkbox" id="check-vector-url" checked>
+                                            <span>URL Phishing Link Check</span>
+                                        </label>
+                                        <label class="form-check" style="color: var(--text-color);">
+                                            <input type="checkbox" id="check-vector-port" checked>
+                                            <span>Port & Socket Probe Scanner</span>
+                                        </label>
+                                        <label class="form-check" style="color: var(--text-color);">
+                                            <input type="checkbox" id="check-vector-ssl" checked>
+                                            <span>SSL/TLS Certificate Validity</span>
+                                        </label>
+                                        <label class="form-check" style="color: var(--text-color);">
+                                            <input type="checkbox" id="check-vector-sqli" checked>
+                                            <span>SQL Injection Vulnerability Test</span>
+                                        </label>
+                                        <label class="form-check" style="color: var(--text-color);">
+                                            <input type="checkbox" id="check-vector-xss" checked>
+                                            <span>Cross-Site Scripting (XSS) reflection</span>
+                                        </label>
+                                        <label class="form-check" style="color: var(--text-color);">
+                                            <input type="checkbox" id="check-vector-headers" checked>
+                                            <span>HTTP Compliance Security Headers</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-block ripple" id="btn-start-unified-scan" style="margin-top: 25px;">
+                                    <i class="fa-solid fa-shield-virus"></i> Launch Vulnerability Audit
+                                </button>
+                            </form>
+
+                            <!-- Progress Bar -->
+                            <div class="scanner-progress-container" id="unified-progress-container">
+                                <div class="scanner-progress-bar">
+                                    <div class="scanner-progress-fill" id="unified-progress-fill"></div>
+                                </div>
+                                <div class="scanner-progress-text">
+                                    <span id="unified-progress-status">Ready to initialize fuzzer vectors...</span>
+                                    <span id="unified-progress-percent">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Live Logs & Vectors Status -->
+                        <div class="card" style="display: flex; flex-direction: column; gap: 20px;">
+                            <h3 class="card-title"><i class="fa-solid fa-rectangle-list"></i> Scanner Slots Status</h3>
+                            
+                            <div class="table-responsive">
+                                <table class="custom-table" id="unified-status-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tool Vector</th>
+                                            <th>Status</th>
+                                            <th>Findings / Risk</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>URL Phishing Analyzer</td>
+                                            <td><span class="badge" id="status-vector-url" style="background-color: var(--border-color); color: var(--text-muted);">Idle</span></td>
+                                            <td><span id="finding-vector-url" style="color: var(--text-muted); font-size: 0.85rem;">Pending scan</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Port Socket Prober</td>
+                                            <td><span class="badge" id="status-vector-port" style="background-color: var(--border-color); color: var(--text-muted);">Idle</span></td>
+                                            <td><span id="finding-vector-port" style="color: var(--text-muted); font-size: 0.85rem;">Pending scan</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>SSL Handshake Checker</td>
+                                            <td><span class="badge" id="status-vector-ssl" style="background-color: var(--border-color); color: var(--text-muted);">Idle</span></td>
+                                            <td><span id="finding-vector-ssl" style="color: var(--text-muted); font-size: 0.85rem;">Pending scan</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>SQL Injection Fuzzer</td>
+                                            <td><span class="badge" id="status-vector-sqli" style="background-color: var(--border-color); color: var(--text-muted);">Idle</span></td>
+                                            <td><span id="finding-vector-sqli" style="color: var(--text-muted); font-size: 0.85rem;">Pending scan</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>XSS Reflection Auditor</td>
+                                            <td><span class="badge" id="status-vector-xss" style="background-color: var(--border-color); color: var(--text-muted);">Idle</span></td>
+                                            <td><span id="finding-vector-xss" style="color: var(--text-muted); font-size: 0.85rem;">Pending scan</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>HTTP Protection Headers</td>
+                                            <td><span class="badge" id="status-vector-headers" style="background-color: var(--border-color); color: var(--text-muted);">Idle</span></td>
+                                            <td><span id="finding-vector-headers" style="color: var(--text-muted); font-size: 0.85rem;">Pending scan</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div>
+                                <h4 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 10px; color: var(--text-color);"><i class="fa-solid fa-terminal" style="color: var(--primary);"></i> Combined Audit Terminal</h4>
+                                <pre class="console-output" id="unified-console-output" style="min-height: 180px; max-height: 250px;">AegisPen Unified Audit Terminal. Configure settings and click run...</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 9: REPORTS -->
+                <section id="view-content-reports" class="app-view fade-in">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <h2>Audit Reports Workspace</h2>
+                            <p>Generate, download, and review system vulnerability logs and audit sheets</p>
+                        </div>
+                    </div>
+
+                    <!-- Vulnerabilities Table -->
+                    <div class="table-container">
+                        <div class="table-header-bar">
+                            <h3 class="table-title">Vulnerability Logs database</h3>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="btn btn-secondary ripple" id="btn-export-csv"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+                                <button class="btn btn-primary ripple" id="btn-export-pdf"><i class="fa-solid fa-file-pdf"></i> Export PDF Report</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="custom-table" id="reports-table">
+                                <thead>
+                                    <tr>
+                                        <th>Log ID</th>
+                                        <th>Target Scope</th>
+                                        <th>Audit category</th>
+                                        <th>Threat level</th>
+                                        <th>Mitigation Status</th>
+                                        <th>Tested Timestamp</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic content populated via app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 10: ADMIN PANEL -->
+                <section id="view-content-admin" class="app-view fade-in">
+                    <div class="view-header">
+                        <div class="view-title-group">
+                            <h2>Admin SecOps Console</h2>
+                            <p>Manage penetration testing limits, server settings, and system security parameters</p>
+                        </div>
+                    </div>
+
+                    <div class="tool-grid">
+                        <div class="card">
+                            <h3 class="card-title"><i class="fa-solid fa-server"></i> Scanning Nodes & Targets</h3>
+                            <div class="form-group">
+                                <label class="form-label">Simultaneous Scans Cap (1 - 10)</label>
+                                <input type="range" min="1" max="10" value="4" class="form-control" style="padding: 0; height: 10px;" id="admin-scan-range">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-top: 6px; color: var(--text-muted);">
+                                    <span>1 Scan</span>
+                                    <span id="scan-range-val">4 Scans</span>
+                                    <span>10 Scans</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Threat Severity Notification Level</label>
+                                <select class="form-control" id="admin-notify-level">
+                                    <option value="low">Show All Logs (Low, Medium, High, Critical)</option>
+                                    <option value="medium">Medium, High & Critical Threats Only</option>
+                                    <option value="high">High & Critical Risks Only</option>
+                                    <option value="critical">Critical Vulnerabilities Only</option>
+                                </select>
+                            </div>
+                            <div style="margin-top: 24px; display: flex; gap: 12px;">
+                                <button class="btn btn-primary ripple" id="btn-save-admin-configs">
+                                    <i class="fa-solid fa-floppy-disk"></i> Apply Configs
+                                </button>
+                                <button class="btn btn-secondary ripple" id="btn-reset-workspace-data">
+                                    <i class="fa-solid fa-trash-arrow-up"></i> Reset Workspace Logs
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="card-title"><i class="fa-solid fa-chart-line"></i> Audit Worker Nodes</h3>
+                            <div class="table-responsive">
+                                <table class="custom-table" id="admin-workers-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Node Name</th>
+                                            <th>Address</th>
+                                            <th>Load</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamic content populated via app.js -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- FOOTER COMPONENT -->
+            <footer class="footer">
+                <span>&copy; 2026 AegisPen Security Corp. All Rights Reserved.</span>
+                <div class="footer-links">
+                    <a href="#" id="link-footer-status">System Status: Operational</a>
+                    <a href="#" id="link-footer-docs">SecOps Docs</a>
+                    <a href="#" id="link-footer-help">Auditor Helpdesk</a>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         3. MODALS (Popups)
+         ========================================================================== -->
+    <!-- PROFILE & PREFERENCES DROPDOWN MENU -->
+    <div id="dropdown-profile-menu" class="modal-overlay" style="background-color: transparent; backdrop-filter: none;">
+        <div class="modal-content" style="position: absolute; top: 75px; right: 30px; width: 220px; padding: 15px; border-radius: var(--radius-md);">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+                <a href="#" class="nav-link" id="drop-link-profile" style="color: var(--text-color);"><i class="fa-solid fa-user"></i> View Profile</a>
+                <a href="#" class="nav-link" id="drop-link-pref" style="color: var(--text-color);"><i class="fa-solid fa-sliders"></i> Preferences</a>
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 6px 0;">
+                <a href="#" class="nav-link" id="drop-link-logout" style="color: var(--danger);"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
