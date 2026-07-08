@@ -1,0 +1,8 @@
+{
+  "name": "aegispen-toolkit",
+  "version": "1.0.0",
+  "description": "AegisPen - Mini Penetration Testing Toolkit with Dark/Light Mode",
+  "keywords": ["penetration-testing", "cyber-security", "vulnerability-scanner"],
+  "author": "Vishwajeet",
+  "license": "MIT"
+}

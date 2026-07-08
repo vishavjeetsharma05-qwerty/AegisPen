@@ -1,8 +1,4 @@
-/* ==========================================================================
-   AegisPen JavaScript - Core Application, Router, Scanners, and Theme System
-   ========================================================================== */
 
-// --- Global Application State ---
 const state = {
     user: {
         name: "Vishwajeet S.",
@@ -11,7 +7,7 @@ const state = {
         isLoggedIn: false
     },
     theme: {
-        mode: "dark", // 'dark' | 'light'
+        mode: "dark", 
         useSystem: false
     },
     activeView: "dashboard",
@@ -34,7 +30,6 @@ const state = {
     }
 };
 
-// --- Theme Colors Map (matching styles.css variables) ---
 const themeColors = {
     dark: {
         bgCard: "#1E293B",
@@ -58,7 +53,6 @@ const themeColors = {
     }
 };
 
-// --- Initialization ---
 document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     setupAuthListeners();
@@ -67,7 +61,6 @@ document.addEventListener("DOMContentLoaded", () => {
     setupScanners();
     setupAdminControls();
     
-    // Check if user is already logged in (simulated auth check)
     const savedSession = localStorage.getItem("aegis-session");
     if (savedSession) {
         const sessionData = JSON.parse(savedSession);
@@ -77,12 +70,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-// ==========================================================================
-// Theme Management Engine (Light / Dark / System Sync)
-// ==========================================================================
-
 function initTheme() {
-    // Load preferences from Local Storage
+    
     const savedTheme = localStorage.getItem("aegis-theme");
     const savedSystemTheme = localStorage.getItem("aegis-use-system-theme");
     
@@ -91,15 +80,13 @@ function initTheme() {
     if (savedTheme) {
         state.theme.mode = savedTheme;
     } else {
-        // Detect system theme on first visit
+        
         const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         state.theme.mode = prefersDark ? "dark" : "light";
     }
 
-    // Apply active theme
     applyTheme();
 
-    // Listen to device system theme changes
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
         if (state.theme.useSystem) {
             state.theme.mode = e.matches ? "dark" : "light";
@@ -108,9 +95,8 @@ function initTheme() {
         }
     });
 
-    // Theme Toggle navbar button listener
     document.getElementById("btn-theme-toggle").addEventListener("click", () => {
-        state.theme.useSystem = false; // Override system theme when toggled manually
+        state.theme.useSystem = false; 
         state.theme.mode = state.theme.mode === "dark" ? "light" : "dark";
         saveThemePreferences();
         applyTheme();
@@ -137,7 +123,6 @@ function applyTheme() {
         moonIcon.style.display = "block";
     }
 
-    // Update charts to reflect new theme styling if they are loaded
     updateChartTheme();
 }
 
@@ -154,12 +139,8 @@ function updatePreferencesUI() {
     if (checkbox) checkbox.checked = state.theme.useSystem;
 }
 
-// ==========================================================================
-// Authentication Flow & Sessions
-// ==========================================================================
-
 function setupAuthListeners() {
-    // Navigate between Auth Views
+    
     document.getElementById("link-forgot-pass").addEventListener("click", (e) => {
         e.preventDefault();
         switchAuthView("forgot");
@@ -180,13 +161,11 @@ function setupAuthListeners() {
         switchAuthView("login");
     });
 
-    // Form Submit Handlers
     document.getElementById("form-login").addEventListener("submit", (e) => {
         e.preventDefault();
         const email = document.getElementById("login-email").value;
         const pass = document.getElementById("login-password").value;
         
-        // Mock Verification
         if (email === "admin@aegis.com" && pass === "admin123") {
             state.user.name = "Vishwajeet S.";
             state.user.email = email;
@@ -208,7 +187,6 @@ function setupAuthListeners() {
             return;
         }
 
-        // Register new simulated user
         state.user.name = name;
         state.user.email = email;
         loginUser();
@@ -240,20 +218,16 @@ function switchAuthView(view) {
 function loginUser() {
     state.user.isLoggedIn = true;
     
-    // Save Session to Local Storage
     localStorage.setItem("aegis-session", JSON.stringify({
         name: state.user.name,
         email: state.user.email
     }));
     
-    // Hide auth wrappers, display workspace wrapper
     document.getElementById("auth-wrapper").style.display = "none";
     document.getElementById("app-wrapper").style.display = "flex";
     
-    // Update header profile display
     updateProfileDisplay();
     
-    // Launch dashboard default state
     switchView("dashboard");
     showToast("SecOps Session Opened", `Welcome, Auditor ${state.user.name}`, "success");
 }
@@ -262,7 +236,6 @@ function logoutUser() {
     state.user.isLoggedIn = false;
     localStorage.removeItem("aegis-session");
     
-    // Hide App workspace, show login auth wrapper
     document.getElementById("app-wrapper").style.display = "none";
     document.getElementById("auth-wrapper").style.display = "flex";
     switchAuthView("login");
@@ -271,14 +244,14 @@ function logoutUser() {
 }
 
 function updateProfileDisplay() {
-    // Sidebar User
+    
     document.getElementById("sidebar-user-name").textContent = state.user.name;
-    // Navbar User
+    
     const nameNode = document.getElementById("profile-menu-trigger").querySelector("span");
     if (nameNode) {
         nameNode.textContent = state.user.name.split(" ")[0];
     }
-    // Profile view inputs
+    
     const pName = document.getElementById("profile-name");
     const pEmail = document.getElementById("profile-email");
     if (pName) pName.value = state.user.name;
@@ -287,12 +260,8 @@ function updateProfileDisplay() {
     updatePreferencesUI();
 }
 
-// ==========================================================================
-// SPA Router & Navigation Systems
-// ==========================================================================
-
 function setupNavigation() {
-    // Sidebar Link Switching
+    
     const links = document.querySelectorAll(".sidebar-nav .nav-link");
     links.forEach(link => {
         link.addEventListener("click", () => {
@@ -304,13 +273,12 @@ function setupNavigation() {
         });
     });
 
-    // Dashboard quick scan button triggers unified-scanner redirect and execution
     const btnQuickScan = document.getElementById("btn-quick-audit");
     if (btnQuickScan) {
         btnQuickScan.addEventListener("click", () => {
             setLinkActive("unified-scanner");
             switchView("unified-scanner");
-            // Auto run scan with standard settings
+            
             setTimeout(() => {
                 const startBtn = document.getElementById("btn-start-unified-scan");
                 if (startBtn && !startBtn.disabled) {
@@ -320,7 +288,6 @@ function setupNavigation() {
         });
     }
 
-    // Navbar dropdown trigger
     const trigger = document.getElementById("profile-menu-trigger");
     const dropOverlay = document.getElementById("dropdown-profile-menu");
     
@@ -329,7 +296,6 @@ function setupNavigation() {
         dropOverlay.classList.toggle("active");
     });
 
-    // Dropdown link bindings
     document.getElementById("drop-link-profile").addEventListener("click", (e) => {
         e.preventDefault();
         dropOverlay.classList.remove("active");
@@ -350,12 +316,10 @@ function setupNavigation() {
         logoutUser();
     });
 
-    // Close dropdown on viewport click
     document.addEventListener("click", () => {
         dropOverlay.classList.remove("active");
     });
 
-    // Mobile Navigation Drawer Toggle
     const mobMenuBtn = document.getElementById("menu-toggle-btn");
     const sidebar = document.getElementById("sidebar");
     
@@ -384,11 +348,9 @@ function setLinkActive(view) {
 function switchView(viewName) {
     state.activeView = viewName;
     
-    // Update Navbar view title text
     const titleNode = document.getElementById("navbar-view-title");
     titleNode.textContent = viewName.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
     
-    // Hide all view screens, show current target
     const views = document.querySelectorAll(".app-view");
     views.forEach(view => {
         view.classList.remove("active");
@@ -399,7 +361,6 @@ function switchView(viewName) {
         targetViewNode.classList.add("active");
     }
 
-    // Trigger specific page view loaders
     if (viewName === "dashboard") {
         initDashboard();
     } else if (viewName === "reports") {
@@ -408,10 +369,6 @@ function switchView(viewName) {
         loadAdminTable();
     }
 }
-
-// ==========================================================================
-// Dashboard telemetry & Chart loaders
-// ==========================================================================
 
 function initDashboard() {
     loadDashboardTable();
@@ -422,7 +379,6 @@ function loadDashboardTable() {
     const tbody = document.getElementById("dashboard-recent-table").querySelector("tbody");
     tbody.innerHTML = "";
     
-    // Display top 4 threat logs
     state.logs.slice(0, 4).forEach(log => {
         const severityClass = getSeverityBadgeClass(log.severity);
         const statusClass = log.status === "Mitigated" || log.status === "Closed" ? "badge-success" : "badge-danger";
@@ -453,13 +409,11 @@ function initCharts() {
     const isDark = state.theme.mode === "dark";
     const colors = themeColors[state.theme.mode];
     
-    // Chart 1: Vulnerability Trends
     const trendsCtx = document.getElementById("chart-trends").getContext("2d");
     if (state.charts.trends) {
         state.charts.trends.destroy();
     }
     
-    // Aggregate data dynamically from state.logs
     const criticals = state.logs.filter(l => l.severity === "Critical").length;
     const highs = state.logs.filter(l => l.severity === "High").length;
     const mediums = state.logs.filter(l => l.severity === "Medium").length;
@@ -514,7 +468,6 @@ function initCharts() {
         }
     });
 
-    // Chart 2: Threat Severities
     const severityCtx = document.getElementById("chart-severity").getContext("2d");
     if (state.charts.severity) {
         state.charts.severity.destroy();
@@ -558,7 +511,6 @@ function updateChartTheme() {
     const colors = themeColors[state.theme.mode];
     const isDark = state.theme.mode === "dark";
 
-    // Update Trends Line Chart
     state.charts.trends.options.plugins.legend.labels.color = colors.text;
     state.charts.trends.options.scales.x.grid.color = colors.border;
     state.charts.trends.options.scales.x.ticks.color = colors.textMuted;
@@ -569,7 +521,6 @@ function updateChartTheme() {
     state.charts.trends.data.datasets[1].borderColor = colors.danger;
     state.charts.trends.update();
 
-    // Update Severity Doughnut Chart
     state.charts.severity.options.plugins.legend.labels.color = colors.text;
     state.charts.severity.data.datasets[0].borderColor = colors.bgCard;
     state.charts.severity.data.datasets[0].borderWidth = isDark ? 2 : 1;
@@ -578,10 +529,6 @@ function updateChartTheme() {
     state.charts.severity.data.datasets[0].backgroundColor[3] = colors.primary;
     state.charts.severity.update();
 }
-
-// ==========================================================================
-// Unified Pentest Scanner Suite Logic Controls
-// ==========================================================================
 
 function setupScanners() {
     const formUnified = document.getElementById("form-unified-scan");
@@ -597,7 +544,6 @@ function setupScanners() {
         const progressStatus = document.getElementById("unified-progress-status");
         const progressPercent = document.getElementById("unified-progress-percent");
 
-        // Scan Configuration Options
         const checkUrl = document.getElementById("check-vector-url").checked;
         const checkPort = document.getElementById("check-vector-port").checked;
         const checkSsl = document.getElementById("check-vector-ssl").checked;
@@ -618,7 +564,6 @@ function setupScanners() {
             return;
         }
 
-        // Reset UI Configurations
         submitBtn.disabled = true;
         progressContainer.style.display = "block";
         progressFill.style.width = "0%";
@@ -632,7 +577,6 @@ function setupScanners() {
         logToConsole(consoleOutput, `[+] SECTOR LOAD LIMIT: 4 concurrent scan slots`);
         logToConsole(consoleOutput, `[+] ====================================================`);
 
-        // Initialize status table badges
         const keys = ["url", "port", "ssl", "sqli", "xss", "headers"];
         keys.forEach(k => {
             const statusCell = document.getElementById(`status-vector-${k}`);
@@ -656,7 +600,6 @@ function setupScanners() {
             }
         });
 
-        // Run Selected Scanners Sequentially
         const totalSteps = selectedVectors.length;
         let completedSteps = 0;
 
@@ -669,11 +612,9 @@ function setupScanners() {
             progressPercent.textContent = `${progressRatio}%`;
             progressStatus.textContent = `Running ${vector.name}...`;
 
-            // Run individual fuzzer simulation
             await runVectorSimulation(vector.key, target, consoleOutput);
         }
 
-        // Finalize Scan
         progressFill.style.width = "100%";
         progressPercent.textContent = "100%";
         progressStatus.textContent = "Audit Completed";
@@ -685,10 +626,8 @@ function setupScanners() {
         logToConsole(consoleOutput, `[+] Findings logged to local Reports storage.`);
         logToConsole(consoleOutput, `[+] ====================================================`);
 
-        // Update dashboard telemetry counts
         document.getElementById("kpi-total-scans").textContent = parseInt(document.getElementById("kpi-total-scans").textContent) + 1;
         
-        // Count vulnerabilities found in this scan
         const criticalNode = document.getElementById("status-vector-sqli");
         const xssNode = document.getElementById("status-vector-xss");
         const urlNode = document.getElementById("status-vector-url");
@@ -706,7 +645,6 @@ function setupScanners() {
         showToast("Audit Completed", `Unified penetration scanning finished for ${target}`, "success");
     });
 
-    // Preferences configuration bindings
     const btnSavePref = document.getElementById("btn-save-preferences");
     if (btnSavePref) {
         btnSavePref.addEventListener("click", () => {
@@ -739,7 +677,6 @@ function setupScanners() {
         });
     }
 
-    // Profile details updating bindings
     const btnSaveProfile = document.getElementById("btn-save-profile");
     if (btnSaveProfile) {
         btnSaveProfile.addEventListener("click", () => {
@@ -755,7 +692,6 @@ function setupScanners() {
     }
 }
 
-// Simulated Auditing Steps for Each Vector
 function runVectorSimulation(key, target, consoleNode) {
     return new Promise((resolve) => {
         const badge = document.getElementById(`status-vector-${key}`);
@@ -861,7 +797,7 @@ function runVectorSimulation(key, target, consoleNode) {
 
 function logToConsole(element, message) {
     element.textContent += message + "\n";
-    element.scrollTop = element.scrollHeight; // Auto-scroll
+    element.scrollTop = element.scrollHeight; 
 }
 
 function addThreatLog(target, category, severity, status) {
@@ -870,7 +806,6 @@ function addThreatLog(target, category, severity, status) {
     
     state.logs.unshift({ id: logId, target, category, severity, status, date });
     
-    // Refresh table displays if active
     if (state.activeView === "dashboard") {
         loadDashboardTable();
         initCharts();
@@ -878,10 +813,6 @@ function addThreatLog(target, category, severity, status) {
         loadReportsTable();
     }
 }
-
-// ==========================================================================
-// Reports Page Log Database Loader
-// ==========================================================================
 
 function loadReportsTable() {
     const tbody = document.getElementById("reports-table").querySelector("tbody");
@@ -903,7 +834,6 @@ function loadReportsTable() {
         tbody.appendChild(tr);
     });
 
-    // CSV Download trigger
     document.getElementById("btn-export-csv").onclick = () => {
         let csvContent = "data:text/csv;charset=utf-8,Log ID,Target,Category,Severity,Status,Date\n";
         state.logs.forEach(log => {
@@ -919,12 +849,10 @@ function loadReportsTable() {
         showToast("CSV Downloaded", "Threat logs database compiled and exported", "success");
     };
 
-    // PDF Printer trigger
     document.getElementById("btn-export-pdf").onclick = () => {
         window.print();
     };
     
-    // Quick Dashboard CSV download
     const dbExportBtn = document.getElementById("btn-export-dashboard-logs");
     if (dbExportBtn) {
         dbExportBtn.onclick = () => {
@@ -932,10 +860,6 @@ function loadReportsTable() {
         };
     }
 }
-
-// ==========================================================================
-// Admin Configurations Panel
-// ==========================================================================
 
 function setupAdminControls() {
     const range = document.getElementById("admin-scan-range");
@@ -995,10 +919,6 @@ function loadAdminTable() {
     });
 }
 
-// ==========================================================================
-// Toast Messaging & Ripple Animations Utilities
-// ==========================================================================
-
 function showToast(title, message, type = "info") {
     const container = document.getElementById("toast-container");
     if (!container) return;
@@ -1021,12 +941,10 @@ function showToast(title, message, type = "info") {
 
     container.appendChild(toast);
     
-    // Animate display in
     setTimeout(() => {
         toast.classList.add("show");
     }, 10);
 
-    // Fade out and remove
     setTimeout(() => {
         toast.classList.remove("show");
         setTimeout(() => {

@@ -4,26 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AegisPen - Mini Penetration Testing Toolkit</title>
-    <!-- Google Fonts -->
+    
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Chart.js CDN -->
+    
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Custom CSS -->
+    
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="dark-theme"> <!-- Default to dark-theme -->
+<body class="dark-theme"> 
 
-    <!-- TOAST NOTIFICATION CONTAINER -->
     <div id="toast-container" class="toast-container"></div>
 
-    <!-- ==========================================================================
-         1. AUTHENTICATION PAGES (Wrapper)
-         ========================================================================== -->
     <div id="auth-wrapper" class="auth-container">
         
-        <!-- LOGIN VIEW -->
         <div id="view-login" class="auth-card fade-in">
             <div class="auth-header">
                 <div class="auth-logo" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px;">
@@ -64,7 +59,6 @@
             </div>
         </div>
 
-        <!-- SIGN UP VIEW -->
         <div id="view-signup" class="auth-card fade-in" style="display: none;">
             <div class="auth-header">
                 <div class="auth-logo" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px;">
@@ -112,7 +106,6 @@
             </div>
         </div>
 
-        <!-- FORGOT PASSWORD VIEW -->
         <div id="view-forgot" class="auth-card fade-in" style="display: none;">
             <div class="auth-header">
                 <div class="auth-logo" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px;">
@@ -141,12 +134,8 @@
 
     </div>
 
-    <!-- ==========================================================================
-         2. CORE APP VIEWS LAYOUT (Hidden initially, shown after authentication)
-         ========================================================================== -->
     <div id="app-wrapper" class="app-wrapper" style="display: none;">
         
-        <!-- SIDEBAR COMPONENT -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-brand">
                 <div class="sidebar-logo" style="display: flex; align-items: center; gap: 8px;">
@@ -192,10 +181,8 @@
             </div>
         </aside>
 
-        <!-- MAIN WRAPPER -->
         <div class="main-wrapper">
             
-            <!-- TOP NAVBAR COMPONENT -->
             <header class="navbar">
                 <div class="navbar-left">
                     <button class="menu-toggle-btn" id="menu-toggle-btn">
@@ -205,18 +192,18 @@
                     <h2 class="navbar-title" id="navbar-view-title">Dashboard Overview</h2>
                 </div>
                 <div class="navbar-actions">
-                    <!-- THEME TOGGLE BUTTON -->
+                    
                     <button class="theme-toggle-btn" id="btn-theme-toggle" title="Toggle Mode">
-                        <!-- Sun Icon for Light Mode -->
+                        
                         <svg class="sun-icon" viewBox="0 0 24 24" style="display: none;">
                             <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.02-.39-1.41 0s-.39 1.02 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.02 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.02 0-1.41s-1.02-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0l1.06-1.06z"/>
                         </svg>
-                        <!-- Moon Icon for Dark Mode -->
+                        
                         <svg class="moon-icon" viewBox="0 0 24 24">
                             <path d="M12.3 22c5.02 0 9.1-4.08 9.1-9.1 0-1.55-.4-3-1.09-4.29-.44-.82-1.39-.93-1.9-.22-.67.92-1.76 1.51-2.98 1.51-2.07 0-3.75-1.68-3.75-3.75 0-1.22.59-2.31 1.51-2.98.71-.51.6-1.46-.22-1.9C11.8 1.05 10.35 1 9.1 1 4.08 1 0 5.08 0 10.1 0 15.1 4.08 22 12.3 22z"/>
                         </svg>
                     </button>
-                    <!-- USER MENU PROFILE PICTURE -->
+                    
                     <div class="navbar-profile-menu" id="navbar-profile-menu">
                         <div class="profile-trigger" id="profile-menu-trigger">
                             <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="user-avatar-small">
@@ -227,12 +214,8 @@
                 </div>
             </header>
 
-            <!-- ==========================================================================
-                 CONTENT AREA (Individual SPA View containers)
-                 ========================================================================== -->
             <main class="content-area">
                 
-                <!-- VIEW 1: DASHBOARD -->
                 <section id="view-content-dashboard" class="app-view active fade-in">
                     <div class="view-header">
                         <div class="view-title-group">
@@ -244,7 +227,6 @@
                         </button>
                     </div>
 
-                    <!-- KPI Statistics Row -->
                     <div class="dashboard-grid">
                         <div class="stat-card">
                             <div class="stat-icon primary"><i class="fa-solid fa-radar"></i></div>
@@ -276,7 +258,6 @@
                         </div>
                     </div>
 
-                    <!-- Charts Panel (Two column layout) -->
                     <div class="chart-grid">
                         <div class="chart-card">
                             <div class="chart-card-header">
@@ -296,7 +277,6 @@
                         </div>
                     </div>
 
-                    <!-- Vulnerabilities Table -->
                     <div class="table-container">
                         <div class="table-header-bar">
                             <h3 class="table-title">Recent Threat Intel Logs</h3>
@@ -314,14 +294,13 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <!-- Dynamic content loaded via app.js -->
+                                    
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </section>
 
-                <!-- VIEW 2: TESTER PROFILE -->
                 <section id="view-content-profile" class="app-view fade-in">
                     <div class="view-header">
                         <div class="view-title-group">
@@ -390,7 +369,6 @@
                     </div>
                 </section>
 
-                <!-- VIEW 3: UNIFIED SECURITY SCANNER -->
                 <section id="view-content-unified-scanner" class="app-view fade-in">
                     <div class="view-header">
                         <div class="view-title-group">
@@ -400,7 +378,7 @@
                     </div>
 
                     <div class="tool-grid">
-                        <!-- Left Panel: Configurations -->
+                        
                         <div class="card">
                             <h3 class="card-title"><i class="fa-solid fa-gears"></i> Target & Vector Selection</h3>
                             <form id="form-unified-scan" onsubmit="return false;">
@@ -447,7 +425,6 @@
                                 </button>
                             </form>
 
-                            <!-- Progress Bar -->
                             <div class="scanner-progress-container" id="unified-progress-container">
                                 <div class="scanner-progress-bar">
                                     <div class="scanner-progress-fill" id="unified-progress-fill"></div>
@@ -459,7 +436,6 @@
                             </div>
                         </div>
 
-                        <!-- Right Panel: Live Logs & Vectors Status -->
                         <div class="card" style="display: flex; flex-direction: column; gap: 20px;">
                             <h3 class="card-title"><i class="fa-solid fa-rectangle-list"></i> Scanner Slots Status</h3>
                             
@@ -515,7 +491,6 @@
                     </div>
                 </section>
 
-                <!-- VIEW 9: REPORTS -->
                 <section id="view-content-reports" class="app-view fade-in">
                     <div class="view-header">
                         <div class="view-title-group">
@@ -524,7 +499,6 @@
                         </div>
                     </div>
 
-                    <!-- Vulnerabilities Table -->
                     <div class="table-container">
                         <div class="table-header-bar">
                             <h3 class="table-title">Vulnerability Logs database</h3>
@@ -546,14 +520,13 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <!-- Dynamic content populated via app.js -->
+                                    
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </section>
 
-                <!-- VIEW 10: ADMIN PANEL -->
                 <section id="view-content-admin" class="app-view fade-in">
                     <div class="view-header">
                         <div class="view-title-group">
@@ -606,7 +579,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <!-- Dynamic content populated via app.js -->
+                                        
                                     </tbody>
                                 </table>
                             </div>
@@ -616,7 +589,6 @@
 
             </main>
 
-            <!-- FOOTER COMPONENT -->
             <footer class="footer">
                 <span>&copy; 2026 AegisPen Security Corp. All Rights Reserved.</span>
                 <div class="footer-links">
@@ -629,10 +601,6 @@
         </div>
     </div>
 
-    <!-- ==========================================================================
-         3. MODALS (Popups)
-         ========================================================================== -->
-    <!-- PROFILE & PREFERENCES DROPDOWN MENU -->
     <div id="dropdown-profile-menu" class="modal-overlay" style="background-color: transparent; backdrop-filter: none;">
         <div class="modal-content" style="position: absolute; top: 75px; right: 30px; width: 220px; padding: 15px; border-radius: var(--radius-md);">
             <div style="display: flex; flex-direction: column; gap: 4px;">
@@ -644,7 +612,6 @@
         </div>
     </div>
 
-    <!-- Custom JavaScript -->
     <script src="app.js"></script>
 </body>
 </html>

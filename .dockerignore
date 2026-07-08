@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+Dockerfile
+nginx.conf
+.dockerignore
+vercel.json
+netlify.toml
+package-lock.json
+npm-debug.log
+task.md
+implementation_plan.md
+walkthrough.md
